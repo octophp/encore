@@ -1,12 +1,11 @@
 <?php
 
-namespace Octophp\Encore\Repositories;
+namespace Octophp\Core\Repositories;
 
 use App\Entities\User;
 use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\EntityRepository; 
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
-use DI\Attribute\Inject;
 use Exception;
 
 class AuthRepository extends EntityRepository

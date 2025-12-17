@@ -1,6 +1,6 @@
 <?php declare(strict_types=1);
 
-namespace Octophp\Encore\Middlewares;
+namespace Octophp\Core\Middlewares;
 
 use Neomerx\Cors\Analyzer;
 use Neomerx\Cors\Contracts\AnalysisResultInterface;

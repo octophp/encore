@@ -1,11 +1,11 @@
 <?php
 
-namespace Octophp\Encore\Services;
+namespace Octophp\Core\Services;
 
 use ReallySimpleJWT\Token;
 use App\Entities\User;
 use DI\Attribute\Inject;
-use Octophp\Encore\Repositories\AuthRepository;
+use Octophp\Core\Repositories\AuthRepository;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
 
@@ -27,7 +27,7 @@ class AuthService
 
     /**
      * @Inject
-     * @var Octophp\Encore\Repositories\AuthRepository
+     * @var Octophp\Core\Repositories\AuthRepository
      */
     #[Inject(AuthRepository::class)]
     private $userRepository;

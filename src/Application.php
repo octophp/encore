@@ -1,21 +1,22 @@
 <?php
 
-namespace Octophp\Encore;
+namespace Octophp\Core;
 
 use Laminas\Diactoros\ResponseFactory;
 
 use Psr\Container\ContainerInterface;
 use League\Route\Router;
+use League\Route\Strategy\JsonStrategy;
 use Nyholm\Psr7\Factory\Psr17Factory;
 use Nyholm\Psr7Server\ServerRequestCreator;
-use Octophp\Encore\Route\Strategy\JsonStrategy;
+
 use Psr\Log\LoggerInterface;
 
 class Application
 {
-    const VERSION = '0.2.0';
-    
-    public $router;
+    const VERSION = '0.2.1';
+
+    public  Router $router;
     protected $response;
     protected $request;
     private ContainerInterface $container;
@@ -39,16 +40,17 @@ class Application
     public function router()
     {
         $responseFactory = new ResponseFactory();
-        $strategy = (new JsonStrategy($responseFactory))->setContainer($this->container);
-        $this->router = (new Router)->setStrategy($strategy);
+        $strategy = new JsonStrategy($responseFactory);
+        $strategy->setContainer($this->container);
+        $this->router   = (new Router)->setStrategy($strategy);
     }
- 
+
     public function run()
     {
         $this->response = $this->router->dispatch($this->request);
+
         (new \Laminas\HttpHandlerRunner\Emitter\SapiEmitter)->emit($this->response);
         $this->logger->info(sprintf("Execution time: %.3f sec", microtime(true) - $this->started_at));
         $this->logger->info(sprintf("Memory usage: %d bytes", memory_get_usage(true)));
     }
-
 }

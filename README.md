@@ -1,4 +1,4 @@
-# PHP Encore
+# PHP core
 Base structure for API skeleton.
 
 I developed this structure to use on my own projects. It provides you
